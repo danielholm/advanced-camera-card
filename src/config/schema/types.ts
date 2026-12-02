@@ -63,7 +63,9 @@ export const advancedCameraCardConfigSchema = z.object({
   overrides: overridesSchema,
 
   // Support for card_mod (https://github.com/thomasloven/lovelace-card-mod).
-  card_mod: z.unknown(),
+  // Keep this explicitly optional: on some Zod behavior versions, bare
+  // z.unknown() is treated as a required object key.
+  card_mod: z.unknown().optional(),
 
   // Card ID (used for query string commands). Restrict contents to only values
   // that be easily used in a URL.
